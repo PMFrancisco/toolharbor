@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd, ToolCard } from '@/components';
-import { generateWebsiteJsonLd, generateWebApplicationJsonLd } from '@/lib/seo';
+import {
+  generateOrganizationJsonLd,
+  generateWebsiteJsonLd,
+  generateWebApplicationJsonLd,
+  siteConfig,
+} from '@/lib/seo';
 import { tools, type ToolWorkflow } from '@/lib/tools-registry';
 
 const workflowDescriptions: Record<string, { tagline: string; icon: string }> = {
@@ -29,10 +35,22 @@ const coreWorkflows: ToolWorkflow[] = [
   'Patterns & Scheduling',
 ];
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${siteConfig.url}/`,
+  },
+};
+
 export default function Home() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
-      <JsonLd data={[generateWebsiteJsonLd(), generateWebApplicationJsonLd()]} />
+      <JsonLd
+        data={[
+          generateOrganizationJsonLd(),
+          generateWebsiteJsonLd(),
+          generateWebApplicationJsonLd(),
+        ]}
+      />
 
       {/* Hero */}
       <section className="mb-20 text-center">

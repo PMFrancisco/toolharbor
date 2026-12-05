@@ -7,6 +7,21 @@ export const siteConfig = {
     'Fast browser tools for developers. Inspect JSON, decode tokens, parse URLs, convert formats — everything runs locally in your browser.',
   author: 'ToolHarbor',
   locale: 'en_US',
+  /** Distinguishes this site from other projects that share the "ToolHarbor" name */
+  alternateName: 'ToolHarbor.dev',
+  logo: '/logo.png',
+  ogImage: '/og-image.png',
+  sameAs: ['https://github.com/PMFrancisco/toolharbor', 'https://github.com/PMFrancisco'],
+};
+
+const organizationId = `${siteConfig.url}/#organization`;
+const websiteId = `${siteConfig.url}/#website`;
+
+export const defaultOgImage = {
+  url: siteConfig.ogImage,
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.alternateName} – Fast browser tools for developers`,
 };
 
 interface PageMetadataOptions {
@@ -45,12 +60,14 @@ export function generatePageMetadata({
       url,
       title,
       description,
-      siteName: siteConfig.name,
+      siteName: siteConfig.alternateName,
+      images: [defaultOgImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [defaultOgImage.url],
     },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -83,23 +100,40 @@ export function generateToolMetadata({
 }
 
 /**
+ * Generate JSON-LD Organization (brand entity: name, logo and profiles)
+ */
+export function generateOrganizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
+    url: siteConfig.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteConfig.url}${siteConfig.logo}`,
+      width: 512,
+      height: 512,
+    },
+    sameAs: siteConfig.sameAs,
+  };
+}
+
+/**
  * Generate JSON-LD for the website (use on homepage)
  */
 export function generateWebsiteJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId,
     name: siteConfig.name,
-    url: siteConfig.url,
+    alternateName: siteConfig.alternateName,
+    url: `${siteConfig.url}/`,
     description: siteConfig.description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    inLanguage: 'en',
+    publisher: { '@id': organizationId },
   };
 }
 
@@ -116,6 +150,7 @@ export function generateWebApplicationJsonLd() {
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
+    publisher: { '@id': organizationId },
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -151,6 +186,7 @@ export function generateToolJsonLd({
     },
     provider: {
       '@type': 'Organization',
+      '@id': organizationId,
       name: siteConfig.name,
       url: siteConfig.url,
     },

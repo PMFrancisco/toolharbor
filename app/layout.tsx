@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Header, Footer, GoogleAnalytics } from '@/components';
-import { siteConfig } from '@/lib/seo';
+import { defaultOgImage, siteConfig } from '@/lib/seo';
 import './globals.css';
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -48,12 +48,14 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: `${siteConfig.name} – Fast Browser Tools for Developers`,
     description: siteConfig.description,
-    siteName: siteConfig.name,
+    siteName: siteConfig.alternateName,
+    images: [defaultOgImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} – Fast Browser Tools for Developers`,
     description: siteConfig.description,
+    images: [defaultOgImage.url],
   },
   robots: {
     index: true,
