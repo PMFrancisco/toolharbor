@@ -5,6 +5,7 @@ import { ToolLayout, JsonLd } from '@/components';
 import { Button, Textarea, CopyButton, StatCard } from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { countTokens, formatTokenSummary, formatContextWindow } from '@/lib/tools';
+import { formatVerifiedDate } from '@/lib/llm-models';
 import {
   toolInfo,
   relatedTools,
@@ -76,7 +77,7 @@ function TokenCounterUI() {
           </div>
           <p className="mb-2 text-xs text-zinc-500 dark:text-zinc-400">
             Estimates based on average character-to-token ratios per model family. Actual counts may
-            vary.
+            vary. Model data verified {formatVerifiedDate()}.
           </p>
           <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
             <table className="w-full text-sm">
