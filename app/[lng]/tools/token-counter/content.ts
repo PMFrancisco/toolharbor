@@ -7,6 +7,7 @@ export const toolInfo = {
 
 export const relatedTools = [
   { name: 'Context Window Calculator', href: '/tools/context-window-calculator' },
+  { name: 'LLM API Cost Calculator', href: '/tools/llm-cost-calculator' },
   { name: 'Word & Character Counter', href: '/tools/word-counter' },
   { name: 'JSON Formatter', href: '/tools/json-formatter' },
 ];
