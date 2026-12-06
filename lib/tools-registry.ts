@@ -553,6 +553,15 @@ export const tools: Tool[] = [
     workflow: 'AI & LLM',
   },
   {
+    slug: 'llm-cost-calculator',
+    name: 'LLM API Cost Calculator',
+    description:
+      'Compare monthly API costs for GPT-6, Claude, Gemini, Grok, and DeepSeek with caching and batch',
+    category: 'AI Tools',
+    tier: 'core',
+    workflow: 'AI & LLM',
+  },
+  {
     slug: 'prompt-template-formatter',
     name: 'Prompt Template Formatter',
     description:
