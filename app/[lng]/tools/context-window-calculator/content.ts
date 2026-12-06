@@ -1,7 +1,7 @@
 export const toolInfo = {
   name: 'Context Window Calculator',
   description:
-    'Calculate how much of an LLM context window your prompts use. Visual breakdown for GPT-4o, Claude, Llama, and Gemini.',
+    'Calculate how much of an LLM context window your prompts use. Visual breakdown for GPT-6, Claude, Gemini, Grok, and DeepSeek.',
   slug: 'context-window-calculator',
 };
 
@@ -12,7 +12,7 @@ export const relatedTools = [
 ];
 
 export const features = [
-  'Calculate context window usage for 14 LLM models across 5 providers',
+  'Calculate context window usage for 16 current LLM models across 5 providers',
   'Separate inputs for system prompt, few-shot examples, and user message',
   'Visual progress bar with color-coded usage levels',
   'Real-time token estimation as you type',
@@ -33,14 +33,14 @@ export const examples = [
   {
     title: 'Simple chatbot prompt',
     input:
-      'Model: GPT-5.4 | System: "You are a helpful assistant." | Message: "What is TypeScript?"',
-    output: 'System: ~10 tokens | Message: ~5 tokens | Total: ~15 / 272K (0.01%)',
+      'Model: GPT-6.2 Sol | System: "You are a helpful assistant." | Message: "What is TypeScript?"',
+    output: 'System: ~7 tokens | Message: ~5 tokens | Total: ~12 / 1.05M (0.00%)',
   },
   {
     title: 'Few-shot coding assistant',
-    input: 'Model: Claude Opus 4.6 | System: 150 chars | Examples: 800 chars | Message: 200 chars',
+    input: 'Model: Claude Opus 5.5 | System: 150 chars | Examples: 800 chars | Message: 200 chars',
     output:
-      'System: ~43 tokens | Examples: ~229 tokens | Message: ~57 tokens | Total: ~329 / 1.0M (0.03%)',
+      'System: ~60 tokens | Examples: ~320 tokens | Message: ~80 tokens | Total: ~460 / 1M (0.05%)',
   },
 ];
 
@@ -49,7 +49,7 @@ export const explanation = {
   content: [
     "Every LLM has a context window — a maximum number of tokens it can process in a single request. This includes your system prompt, conversation history, few-shot examples, the user message, and the model's response. If your input exceeds the context window, the API will reject the request or truncate your content.",
     "This calculator helps you design prompts that fit within your target model's limits. By separating inputs into system prompt, few-shot examples, and user message, you can see exactly where your tokens are going and optimize each section independently. The visual bar gives instant feedback on how close you are to the limit.",
-    'Context window sizes vary dramatically across models. DeepSeek V3 offers 128K tokens, GPT-5.4 provides 272K, Claude Opus 4.6 and Sonnet 4.6 support 1M, and Llama 4 Scout leads with 10M tokens. Choosing the right model for your use case often depends on how much context you need. This tool lets you compare models and find the most efficient fit.',
+    'Context window sizes still vary across models. Grok 4.7 accepts 500K tokens, while GPT-6.2, Claude Opus 5.5 and Sonnet 5.5, Gemini 4, and DeepSeek V4 all support around 1M. A bigger window is not always cheaper: OpenAI, xAI, and Claude Haiku 5.5 charge higher rates once a prompt passes a long-context threshold. This tool lets you compare models and find the most efficient fit.',
     "For production applications, you need to reserve tokens for the model's response. If your prompt uses 90% of the context window, the model only has 10% left for its answer. A good rule of thumb is to keep prompt usage under 50-60% for conversational applications and under 80% for single-turn tasks. The color-coded bar helps you stay in safe territory.",
     'All calculations happen in your browser. Your system prompts, examples, and messages are never sent to any server. This makes the tool safe for confidential prompts, proprietary few-shot examples, and internal documentation that you plan to include in your LLM context.',
   ],
@@ -59,7 +59,7 @@ export const faqItems = [
   {
     question: 'How is token usage calculated?',
     answer:
-      'Token counts are estimated using average character-to-token ratios for each model family. OpenAI models average about 4 characters per token, Anthropic about 3.5, and Meta about 3.7. These are approximations — actual counts depend on the specific tokenizer and content type.',
+      "Token counts are estimated using average character-to-token ratios for each model family. OpenAI, Google, and xAI models average about 4 characters per token, DeepSeek about 3.5, and Anthropic's current tokenizer about 2.5. These are approximations — actual counts depend on the specific tokenizer and content type.",
   },
   {
     question: 'What do the usage bar colors mean?',
