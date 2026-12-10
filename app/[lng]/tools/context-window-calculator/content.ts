@@ -7,6 +7,7 @@ export const toolInfo = {
 
 export const relatedTools = [
   { name: 'LLM Token Counter', href: '/tools/token-counter' },
+  { name: 'LLM API Cost Calculator', href: '/tools/llm-cost-calculator' },
   { name: 'Word & Character Counter', href: '/tools/word-counter' },
   { name: 'JSON Formatter', href: '/tools/json-formatter' },
 ];
@@ -79,6 +80,6 @@ export const faqItems = [
   {
     question: 'Is this tool useful for estimating API costs?',
     answer:
-      "Yes. Since most providers charge per token, knowing approximate token counts helps you estimate costs before making API calls. Multiply the estimated tokens by your provider's per-token price to get a cost estimate. Check each provider's pricing page for current rates.",
+      'Yes. Since most providers charge per token, knowing approximate token counts helps you estimate costs before making API calls. Use the LLM API Cost Calculator to turn token counts into per-request and monthly costs across current models.',
   },
 ];

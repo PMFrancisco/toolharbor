@@ -38,6 +38,16 @@ export interface LlmModel {
   note?: string;
 }
 
+/**
+ * Batch API discount per provider (0.5 = 50% off). Providers without a
+ * published flat batch discount are left out.
+ */
+export const BATCH_DISCOUNT: Partial<Record<LlmProvider, number>> = {
+  OpenAI: 0.5,
+  Anthropic: 0.5,
+  Google: 0.5,
+};
+
 export const MODEL_SOURCES: Record<LlmProvider, string> = {
   OpenAI: 'https://developers.openai.com/api/docs/pricing',
   Anthropic: 'https://platform.claude.com/docs/en/about-claude/pricing',
