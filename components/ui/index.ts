@@ -18,3 +18,18 @@ export {
   type CategoryFilterProps,
   type CategoryFilterOption,
 } from './CategoryFilter';
+export {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+  type TableProps,
+  type TableRowProps,
+  type TableHeaderCellProps,
+  type TableCellProps,
+  type TableCellTone,
+} from './Table';
+export { Field, type FieldProps } from './Field';
+export { DataSourceNote, type DataSourceNoteProps, type DataSource } from './DataSourceNote';
