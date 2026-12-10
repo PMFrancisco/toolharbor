@@ -537,7 +537,8 @@ export const tools: Tool[] = [
   {
     slug: 'token-counter',
     name: 'LLM Token Counter',
-    description: 'Estimate token counts for GPT-4o, Claude, Llama, and Gemini models side by side',
+    description:
+      'Estimate token counts for GPT-6, Claude, Gemini, Grok, and DeepSeek models side by side',
     category: 'AI Tools',
     tier: 'core',
     workflow: 'AI & LLM',

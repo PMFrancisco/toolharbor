@@ -5,7 +5,7 @@ import { ContextWindowCalculatorTool } from './ContextWindowCalculatorTool';
 export const metadata: Metadata = generateToolMetadata({
   name: 'Context Window Calculator',
   description:
-    'Calculate how much of an LLM context window your prompts use. Visual breakdown for GPT-4o, Claude, Llama, and Gemini.',
+    'Calculate how much of an LLM context window your prompts use. Visual breakdown for GPT-6, Claude, Gemini, Grok, and DeepSeek.',
   slug: 'context-window-calculator',
   keywords: [
     'context window calculator',

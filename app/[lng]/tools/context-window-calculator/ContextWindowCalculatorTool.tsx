@@ -6,6 +6,7 @@ import { Button, Textarea, Select, CopyButton, StatCard } from '@/components/ui'
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { analyzeContext, formatContextSummary } from '@/lib/tools';
 import { AI_MODELS, formatContextWindow } from '@/lib/tools/token-counter';
+import { formatVerifiedDate } from '@/lib/llm-models';
 import type { UsageLevel } from '@/lib/tools/context-window';
 import { cn } from '@/lib/utils';
 import {
@@ -49,7 +50,7 @@ const modelOptions = AI_MODELS.map((m) => ({
 }));
 
 function ContextWindowCalculatorUI() {
-  const [modelId, setModelId] = useState('gpt-4o');
+  const [modelId, setModelId] = useState('gpt-6.2-sol');
   const [systemPrompt, setSystemPrompt] = useState('');
   const [fewShot, setFewShot] = useState('');
   const [userMessage, setUserMessage] = useState('');
@@ -160,6 +161,9 @@ function ContextWindowCalculatorUI() {
             style={{ width: `${Math.min(100, analysis.usagePercent)}%` }}
           />
         </div>
+        <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+          Estimated from average characters per token. Model data verified {formatVerifiedDate()}.
+        </p>
       </div>
 
       {/* Section Breakdown */}
