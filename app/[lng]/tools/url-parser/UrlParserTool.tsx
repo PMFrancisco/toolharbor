@@ -2,7 +2,17 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, CopyButton, ErrorMessage } from '@/components/ui';
+import {
+  Button,
+  CopyButton,
+  ErrorMessage,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { parseFullUrl } from '@/lib/tools';
 import {
@@ -135,43 +145,28 @@ function UrlParserUI() {
               <h3 className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Query Parameters ({result.data.params.length})
               </h3>
-              <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50">
-                      <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                        Key
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                        Value
-                      </th>
-                      <th className="w-12 px-3 py-2" />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.data.params.map((param, i) => (
-                      <tr
-                        key={`${param.key}-${i}`}
-                        className={
-                          i < result.data.params.length - 1
-                            ? 'border-b border-zinc-100 dark:border-zinc-800/50'
-                            : ''
-                        }
-                      >
-                        <td className="px-3 py-2 font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                          {param.key}
-                        </td>
-                        <td className="px-3 py-2 font-mono text-zinc-700 dark:text-zinc-300">
-                          {param.value || <span className="text-zinc-400">(empty)</span>}
-                        </td>
-                        <td className="px-3 py-2">
-                          <CopyButton text={`${param.key}=${param.value}`} size="sm" />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <Table>
+                <TableHead>
+                  <TableHeaderCell>Key</TableHeaderCell>
+                  <TableHeaderCell>Value</TableHeaderCell>
+                  <TableHeaderCell className="w-12" />
+                </TableHead>
+                <TableBody>
+                  {result.data.params.map((param, i) => (
+                    <TableRow key={`${param.key}-${i}`}>
+                      <TableCell mono tone="strong" className="font-medium">
+                        {param.key}
+                      </TableCell>
+                      <TableCell mono>
+                        {param.value || <span className="text-zinc-400">(empty)</span>}
+                      </TableCell>
+                      <TableCell>
+                        <CopyButton text={`${param.key}=${param.value}`} size="sm" />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </div>
           )}
         </div>

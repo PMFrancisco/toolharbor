@@ -10,6 +10,12 @@ import {
   ModeToggle,
   ReadOnlyTextarea,
   Input,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
 } from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { textToAscii, asciiToText, asciiFormatOptions, asciiModeOptions } from '@/lib/tools';
@@ -133,56 +139,36 @@ function TextToAsciiUI() {
       {mode === 'text-to-ascii' && chars && chars.length > 0 && chars.length <= 200 && (
         <div className="space-y-2">
           <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Character Table</h3>
-          <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Char
-                  </th>
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Decimal
-                  </th>
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Hex
-                  </th>
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Binary
-                  </th>
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Octal
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {chars.map((c, i) => (
-                  <tr key={i} className="border-b border-zinc-100 dark:border-zinc-800/50">
-                    <td className="px-3 py-1.5 font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                      {c.char === ' '
-                        ? '␣'
-                        : c.char === '\n'
-                          ? '↵'
-                          : c.char === '\t'
-                            ? '⇥'
-                            : c.char}
-                    </td>
-                    <td className="px-3 py-1.5 font-mono text-zinc-700 dark:text-zinc-300">
-                      {c.decimal}
-                    </td>
-                    <td className="px-3 py-1.5 font-mono text-zinc-700 dark:text-zinc-300">
-                      {c.hex}
-                    </td>
-                    <td className="px-3 py-1.5 font-mono text-zinc-700 dark:text-zinc-300">
-                      {c.binary}
-                    </td>
-                    <td className="px-3 py-1.5 font-mono text-zinc-700 dark:text-zinc-300">
-                      {c.octal}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table>
+            <TableHead>
+              <TableHeaderCell>Char</TableHeaderCell>
+              <TableHeaderCell>Decimal</TableHeaderCell>
+              <TableHeaderCell>Hex</TableHeaderCell>
+              <TableHeaderCell>Binary</TableHeaderCell>
+              <TableHeaderCell>Octal</TableHeaderCell>
+            </TableHead>
+            <TableBody>
+              {chars.map((c, i) => (
+                <TableRow key={i}>
+                  <TableCell mono tone="strong" className="py-1.5 font-medium">
+                    {c.char === ' ' ? '␣' : c.char === '\n' ? '↵' : c.char === '\t' ? '⇥' : c.char}
+                  </TableCell>
+                  <TableCell mono className="py-1.5">
+                    {c.decimal}
+                  </TableCell>
+                  <TableCell mono className="py-1.5">
+                    {c.hex}
+                  </TableCell>
+                  <TableCell mono className="py-1.5">
+                    {c.binary}
+                  </TableCell>
+                  <TableCell mono className="py-1.5">
+                    {c.octal}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
     </div>

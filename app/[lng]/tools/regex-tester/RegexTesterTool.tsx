@@ -2,7 +2,19 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Textarea, CopyButton, ErrorMessage, Checkbox } from '@/components/ui';
+import {
+  Button,
+  Textarea,
+  CopyButton,
+  ErrorMessage,
+  Checkbox,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { testRegex } from '@/lib/tools';
 import {
@@ -180,36 +192,32 @@ function RegexTesterUI() {
           <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
             Match Details
           </label>
-          <div className="max-h-[200px] overflow-auto rounded-lg border border-zinc-300 dark:border-zinc-700">
-            <table className="w-full text-sm">
-              <thead className="bg-zinc-100 dark:bg-zinc-800">
-                <tr>
-                  <th className="px-3 py-2 text-left font-medium">#</th>
-                  <th className="px-3 py-2 text-left font-medium">Match</th>
-                  <th className="px-3 py-2 text-left font-medium">Index</th>
-                  <th className="px-3 py-2 text-left font-medium">Length</th>
+          <Table containerClassName="max-h-[200px] overflow-auto">
+            <TableHead>
+              <TableHeaderCell>#</TableHeaderCell>
+              <TableHeaderCell>Match</TableHeaderCell>
+              <TableHeaderCell>Index</TableHeaderCell>
+              <TableHeaderCell>Length</TableHeaderCell>
+              {result.matches.some((m) => m.groups) && <TableHeaderCell>Groups</TableHeaderCell>}
+            </TableHead>
+            <TableBody>
+              {result.matches.map((match, i) => (
+                <TableRow key={i}>
+                  <TableCell tone="muted">{i + 1}</TableCell>
+                  <TableCell mono tone="strong">
+                    {match.match}
+                  </TableCell>
+                  <TableCell>{match.index}</TableCell>
+                  <TableCell>{match.length}</TableCell>
                   {result.matches.some((m) => m.groups) && (
-                    <th className="px-3 py-2 text-left font-medium">Groups</th>
+                    <TableCell mono className="text-xs">
+                      {match.groups ? JSON.stringify(match.groups) : '-'}
+                    </TableCell>
                   )}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-700">
-                {result.matches.map((match, i) => (
-                  <tr key={i} className="bg-white dark:bg-zinc-900">
-                    <td className="px-3 py-2 text-zinc-500">{i + 1}</td>
-                    <td className="px-3 py-2 font-mono">{match.match}</td>
-                    <td className="px-3 py-2">{match.index}</td>
-                    <td className="px-3 py-2">{match.length}</td>
-                    {result.matches.some((m) => m.groups) && (
-                      <td className="px-3 py-2 font-mono text-xs">
-                        {match.groups ? JSON.stringify(match.groups) : '-'}
-                      </td>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
     </div>
