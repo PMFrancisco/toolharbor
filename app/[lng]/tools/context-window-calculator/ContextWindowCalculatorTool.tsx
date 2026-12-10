@@ -2,7 +2,15 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Textarea, Select, CopyButton, StatCard } from '@/components/ui';
+import {
+  Button,
+  Textarea,
+  Select,
+  CopyButton,
+  StatCard,
+  Field,
+  DataSourceNote,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { analyzeContext, formatContextSummary } from '@/lib/tools';
 import { AI_MODELS, formatContextWindow } from '@/lib/tools/token-counter';
@@ -84,18 +92,15 @@ function ContextWindowCalculatorUI() {
   return (
     <div className="space-y-4">
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-2">
-          <label htmlFor="model" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Model:
-          </label>
+      <div className="flex flex-wrap items-end gap-4">
+        <Field htmlFor="model" label="Model">
           <Select
             id="model"
             value={modelId}
             onChange={(e) => setModelId(e.target.value)}
             options={modelOptions}
           />
-        </div>
+        </Field>
         <Button variant="ghost" onClick={loadSample}>
           Load Sample
         </Button>
@@ -105,41 +110,31 @@ function ContextWindowCalculatorUI() {
       </div>
 
       {/* System Prompt */}
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          System Prompt
-        </label>
-        <Textarea
-          placeholder="Enter your system prompt..."
-          value={systemPrompt}
-          onChange={(e) => setSystemPrompt(e.target.value)}
-          className="min-h-[100px]"
-        />
-      </div>
+      <Textarea
+        label="System Prompt"
+        placeholder="Enter your system prompt..."
+        value={systemPrompt}
+        onChange={(e) => setSystemPrompt(e.target.value)}
+        className="min-h-[100px]"
+      />
 
       {/* Few-shot Examples */}
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          Few-shot Examples
-        </label>
-        <Textarea
-          placeholder="Enter few-shot examples (optional)..."
-          value={fewShot}
-          onChange={(e) => setFewShot(e.target.value)}
-          className="min-h-[200px]"
-        />
-      </div>
+      <Textarea
+        label="Few-shot Examples"
+        placeholder="Enter few-shot examples (optional)..."
+        value={fewShot}
+        onChange={(e) => setFewShot(e.target.value)}
+        className="min-h-[200px]"
+      />
 
       {/* User Message */}
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">User Message</label>
-        <Textarea
-          placeholder="Enter the user message..."
-          value={userMessage}
-          onChange={(e) => setUserMessage(e.target.value)}
-          className="min-h-[200px]"
-        />
-      </div>
+      <Textarea
+        label="User Message"
+        placeholder="Enter the user message..."
+        value={userMessage}
+        onChange={(e) => setUserMessage(e.target.value)}
+        className="min-h-[200px]"
+      />
 
       {/* Usage Bar */}
       <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-800">
@@ -161,9 +156,9 @@ function ContextWindowCalculatorUI() {
             style={{ width: `${Math.min(100, analysis.usagePercent)}%` }}
           />
         </div>
-        <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-          Estimated from average characters per token. Model data verified {formatVerifiedDate()}.
-        </p>
+        <DataSourceNote verifiedAt={formatVerifiedDate()} className="mt-1.5">
+          Estimated from average characters per token.
+        </DataSourceNote>
       </div>
 
       {/* Section Breakdown */}

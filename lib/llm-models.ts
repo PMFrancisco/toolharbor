@@ -244,3 +244,9 @@ export function formatVerifiedDate(date: string = MODELS_VERIFIED_AT): string {
     timeZone: 'UTC',
   });
 }
+
+/** Provider pricing pages, in display order, for source notes. */
+export const LLM_DATA_SOURCES = LLM_PROVIDERS.map((provider) => ({
+  label: provider,
+  href: MODEL_SOURCES[provider],
+}));

@@ -2,7 +2,23 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Input, Checkbox, Slider, CopyButton, StatCard, Badge } from '@/components/ui';
+import {
+  Button,
+  Input,
+  Checkbox,
+  Slider,
+  CopyButton,
+  StatCard,
+  Badge,
+  Field,
+  DataSourceNote,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import {
   calculateCosts,
@@ -11,8 +27,7 @@ import {
   COST_PRESETS,
   type CostInputs,
 } from '@/lib/tools/llm-cost';
-import { formatVerifiedDate, MODEL_SOURCES, LLM_PROVIDERS } from '@/lib/llm-models';
-import { cn } from '@/lib/utils';
+import { formatVerifiedDate, LLM_DATA_SOURCES } from '@/lib/llm-models';
 import {
   toolInfo,
   relatedTools,
@@ -23,33 +38,11 @@ import {
   faqItems,
 } from './content';
 
-function NumberField({
-  id,
-  label,
-  value,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  value: number;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-        {label}
-      </label>
-      <Input
-        id={id}
-        type="number"
-        min={0}
-        inputMode="numeric"
-        value={Number.isFinite(value) ? value : ''}
-        onChange={(e) => onChange(e.target.value === '' ? 0 : Number(e.target.value))}
-      />
-    </div>
-  );
-}
+const NUMBER_FIELDS = [
+  { key: 'inputTokens', label: 'Input tokens per request' },
+  { key: 'outputTokens', label: 'Output tokens per request' },
+  { key: 'requestsPerDay', label: 'Requests per day' },
+] as const;
 
 function LlmCostCalculatorUI() {
   const [inputs, setInputs] = useState<CostInputs>(COST_PRESETS[0].inputs);
@@ -81,24 +74,18 @@ function LlmCostCalculatorUI() {
 
       {/* Inputs */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <NumberField
-          id="input-tokens"
-          label="Input tokens per request"
-          value={inputs.inputTokens}
-          onChange={(v) => update('inputTokens', v)}
-        />
-        <NumberField
-          id="output-tokens"
-          label="Output tokens per request"
-          value={inputs.outputTokens}
-          onChange={(v) => update('outputTokens', v)}
-        />
-        <NumberField
-          id="requests-per-day"
-          label="Requests per day"
-          value={inputs.requestsPerDay}
-          onChange={(v) => update('requestsPerDay', v)}
-        />
+        {NUMBER_FIELDS.map(({ key, label }) => (
+          <Field key={key} htmlFor={key} label={label}>
+            <Input
+              id={key}
+              type="number"
+              min={0}
+              inputMode="numeric"
+              value={inputs[key]}
+              onChange={(e) => update(key, e.target.value === '' ? 0 : Number(e.target.value))}
+            />
+          </Field>
+        ))}
       </div>
 
       <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
@@ -147,86 +134,60 @@ function LlmCostCalculatorUI() {
           </h3>
           <CopyButton text={summary} label="Copy as CSV" size="sm" />
         </div>
-        <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50">
-                <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                  Model
-                </th>
-                <th className="hidden px-3 py-2 text-right font-medium text-zinc-600 md:table-cell dark:text-zinc-400">
-                  In / Out per 1M
-                </th>
-                <th className="hidden px-3 py-2 text-right font-medium text-zinc-600 sm:table-cell dark:text-zinc-400">
-                  Per request
-                </th>
-                <th className="hidden px-3 py-2 text-right font-medium text-zinc-600 sm:table-cell dark:text-zinc-400">
-                  Per day
-                </th>
-                <th className="px-3 py-2 text-right font-medium text-zinc-600 dark:text-zinc-400">
-                  Per month
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {costs.map((c, i) => (
-                <tr
-                  key={c.model.id}
-                  className={cn(
-                    i < costs.length - 1 && 'border-b border-zinc-100 dark:border-zinc-800/50',
-                    c.exceedsContext && 'opacity-50'
-                  )}
-                >
-                  <td className="px-3 py-2">
-                    <div className="font-medium text-zinc-900 dark:text-zinc-100">
-                      {c.model.name}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
-                      <span>{c.model.provider}</span>
-                      {c.exceedsContext && <Badge variant="error">Exceeds context</Badge>}
-                      {c.longContextApplied && <Badge variant="warning">Long-context rate</Badge>}
-                      {inputs.useBatch && !c.batchApplied && (
-                        <Badge variant="default">No batch discount</Badge>
-                      )}
-                    </div>
-                    {c.model.note && (
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400">{c.model.note}</div>
+        <Table>
+          <TableHead>
+            <TableHeaderCell>Model</TableHeaderCell>
+            <TableHeaderCell align="right" hideBelow="md">
+              In / Out per 1M
+            </TableHeaderCell>
+            <TableHeaderCell align="right" hideBelow="sm">
+              Per request
+            </TableHeaderCell>
+            <TableHeaderCell align="right" hideBelow="sm">
+              Per day
+            </TableHeaderCell>
+            <TableHeaderCell align="right">Per month</TableHeaderCell>
+          </TableHead>
+          <TableBody>
+            {costs.map((c) => (
+              <TableRow key={c.model.id} muted={c.exceedsContext}>
+                <TableCell>
+                  <div className="font-medium text-zinc-900 dark:text-zinc-100">{c.model.name}</div>
+                  <div className="flex flex-wrap items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    <span>{c.model.provider}</span>
+                    {c.exceedsContext && <Badge variant="error">Exceeds context</Badge>}
+                    {c.longContextApplied && <Badge variant="warning">Long-context rate</Badge>}
+                    {inputs.useBatch && !c.batchApplied && (
+                      <Badge variant="default">No batch discount</Badge>
                     )}
-                  </td>
-                  <td className="hidden px-3 py-2 text-right font-mono text-zinc-500 md:table-cell dark:text-zinc-400">
-                    ${c.model.pricing.input} / ${c.model.pricing.output}
-                  </td>
-                  <td className="hidden px-3 py-2 text-right font-mono text-zinc-700 sm:table-cell dark:text-zinc-300">
-                    {formatUsd(c.perRequest)}
-                  </td>
-                  <td className="hidden px-3 py-2 text-right font-mono text-zinc-700 sm:table-cell dark:text-zinc-300">
-                    {formatUsd(c.perDay)}
-                  </td>
-                  <td className="px-3 py-2 text-right font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                    {c.exceedsContext ? '—' : formatUsd(c.perMonth)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-          Standard API prices in USD, verified {formatVerifiedDate()}. Excludes tax, cache-write
-          fees and tool-call fees. Sources:{' '}
-          {LLM_PROVIDERS.map((provider, i) => (
-            <span key={provider}>
-              <a
-                href={MODEL_SOURCES[provider]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-zinc-700 dark:hover:text-zinc-200"
-              >
-                {provider}
-              </a>
-              {i < LLM_PROVIDERS.length - 1 ? ', ' : '.'}
-            </span>
-          ))}
-        </p>
+                  </div>
+                  {c.model.note && (
+                    <div className="text-xs text-zinc-500 dark:text-zinc-400">{c.model.note}</div>
+                  )}
+                </TableCell>
+                <TableCell align="right" hideBelow="md" mono tone="muted">
+                  ${c.model.pricing.input} / ${c.model.pricing.output}
+                </TableCell>
+                <TableCell align="right" hideBelow="sm" mono>
+                  {formatUsd(c.perRequest)}
+                </TableCell>
+                <TableCell align="right" hideBelow="sm" mono>
+                  {formatUsd(c.perDay)}
+                </TableCell>
+                <TableCell align="right" mono tone="strong" className="font-medium">
+                  {c.exceedsContext ? '—' : formatUsd(c.perMonth)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <DataSourceNote
+          verifiedAt={formatVerifiedDate()}
+          sources={LLM_DATA_SOURCES}
+          className="mt-2"
+        >
+          Standard API prices in USD. Excludes tax, cache-write fees and tool-call fees.
+        </DataSourceNote>
       </div>
     </div>
   );

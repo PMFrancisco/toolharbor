@@ -2,7 +2,19 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Textarea, CopyButton, StatCard } from '@/components/ui';
+import {
+  Button,
+  Textarea,
+  CopyButton,
+  StatCard,
+  DataSourceNote,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { countTokens, formatTokenSummary, formatContextWindow } from '@/lib/tools';
 import { formatVerifiedDate } from '@/lib/llm-models';
@@ -46,15 +58,13 @@ function TokenCounterUI() {
       </div>
 
       {/* Input */}
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Your Text</label>
-        <Textarea
-          placeholder="Paste or type your text to estimate token counts..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          className="min-h-[200px]"
-        />
-      </div>
+      <Textarea
+        label="Your Text"
+        placeholder="Paste or type your text to estimate token counts..."
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        className="min-h-[200px]"
+      />
 
       {/* Quick Stats */}
       <div>
@@ -75,61 +85,42 @@ function TokenCounterUI() {
             </h3>
             <CopyButton text={summary} label="Copy Summary" size="sm" disabled={!summary} />
           </div>
-          <p className="mb-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <DataSourceNote verifiedAt={formatVerifiedDate()} className="mb-2">
             Estimates based on average character-to-token ratios per model family. Actual counts may
-            vary. Model data verified {formatVerifiedDate()}.
-          </p>
-          <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50">
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Model
-                  </th>
-                  <th className="hidden px-3 py-2 text-left font-medium text-zinc-600 sm:table-cell dark:text-zinc-400">
-                    Provider
-                  </th>
-                  <th className="px-3 py-2 text-right font-medium text-zinc-600 dark:text-zinc-400">
-                    Tokens
-                  </th>
-                  <th className="hidden px-3 py-2 text-right font-medium text-zinc-600 sm:table-cell dark:text-zinc-400">
-                    Context
-                  </th>
-                  <th className="px-3 py-2 text-right font-medium text-zinc-600 dark:text-zinc-400">
-                    % Used
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.estimates.map((est, i) => (
-                  <tr
-                    key={est.model.id}
-                    className={
-                      i < result.estimates.length - 1
-                        ? 'border-b border-zinc-100 dark:border-zinc-800/50'
-                        : ''
-                    }
-                  >
-                    <td className="px-3 py-2 font-medium text-zinc-900 dark:text-zinc-100">
-                      {est.model.name}
-                    </td>
-                    <td className="hidden px-3 py-2 text-zinc-600 sm:table-cell dark:text-zinc-400">
-                      {est.model.provider}
-                    </td>
-                    <td className="px-3 py-2 text-right font-mono text-zinc-900 dark:text-zinc-100">
-                      ~{est.tokens.toLocaleString()}
-                    </td>
-                    <td className="hidden px-3 py-2 text-right text-zinc-500 sm:table-cell dark:text-zinc-400">
-                      {formatContextWindow(est.model.contextWindow)}
-                    </td>
-                    <td className="px-3 py-2 text-right text-zinc-500 dark:text-zinc-400">
-                      {est.percentOfContext}%
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+            vary.
+          </DataSourceNote>
+          <Table>
+            <TableHead>
+              <TableHeaderCell>Model</TableHeaderCell>
+              <TableHeaderCell hideBelow="sm">Provider</TableHeaderCell>
+              <TableHeaderCell align="right">Tokens</TableHeaderCell>
+              <TableHeaderCell align="right" hideBelow="sm">
+                Context
+              </TableHeaderCell>
+              <TableHeaderCell align="right">% Used</TableHeaderCell>
+            </TableHead>
+            <TableBody>
+              {result.estimates.map((est) => (
+                <TableRow key={est.model.id}>
+                  <TableCell tone="strong" className="font-medium">
+                    {est.model.name}
+                  </TableCell>
+                  <TableCell hideBelow="sm" tone="muted">
+                    {est.model.provider}
+                  </TableCell>
+                  <TableCell align="right" mono tone="strong">
+                    ~{est.tokens.toLocaleString()}
+                  </TableCell>
+                  <TableCell align="right" hideBelow="sm" tone="muted">
+                    {formatContextWindow(est.model.contextWindow)}
+                  </TableCell>
+                  <TableCell align="right" tone="muted">
+                    {est.percentOfContext}%
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
     </div>
