@@ -16,11 +16,19 @@ const hideClass: Record<HideBelow, string> = {
   md: 'hidden md:table-cell',
 };
 
-export type TableProps = HTMLAttributes<HTMLTableElement>;
+export interface TableProps extends HTMLAttributes<HTMLTableElement> {
+  /** Extra classes for the scroll container, e.g. a max height. */
+  containerClassName?: string;
+}
 
-export function Table({ className, children, ...props }: TableProps) {
+export function Table({ className, containerClassName, children, ...props }: TableProps) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+    <div
+      className={cn(
+        'overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800',
+        containerClassName
+      )}
+    >
       <table className={cn('w-full text-sm', className)} {...props}>
         {children}
       </table>

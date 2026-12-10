@@ -2,7 +2,20 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Textarea, CopyButton, Select, ErrorMessage, Checkbox } from '@/components/ui';
+import {
+  Button,
+  Textarea,
+  CopyButton,
+  Select,
+  ErrorMessage,
+  Checkbox,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { parseCsvTable } from '@/lib/tools';
 import {
@@ -111,47 +124,40 @@ Charlie Wilson,charlie@example.com,42,Boston,Director`);
 
       {/* Table Preview */}
       {result?.success && result.data.rows.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-                <th className="px-3 py-2 text-xs font-medium text-zinc-400 dark:text-zinc-500">
-                  #
-                </th>
-                {result.data.headers.map((header, i) => (
-                  <th key={i} className="px-3 py-2 font-medium text-zinc-700 dark:text-zinc-300">
-                    {header}
-                  </th>
+        <Table>
+          <TableHead>
+            <TableHeaderCell className="text-xs text-zinc-400 dark:text-zinc-500">
+              #
+            </TableHeaderCell>
+            {result.data.headers.map((header, i) => (
+              <TableHeaderCell key={i} className="text-zinc-700 dark:text-zinc-300">
+                {header}
+              </TableHeaderCell>
+            ))}
+          </TableHead>
+          <TableBody>
+            {result.data.rows.map((row, rowIndex) => (
+              <TableRow
+                key={rowIndex}
+                className="odd:bg-white even:bg-zinc-50/50 dark:odd:bg-zinc-950 dark:even:bg-zinc-900/50"
+              >
+                <TableCell mono tone="muted" className="text-xs">
+                  {rowIndex + 1}
+                </TableCell>
+                {row.map((cell, cellIndex) => (
+                  <TableCell
+                    key={cellIndex}
+                    tone="strong"
+                    className="max-w-[300px] truncate"
+                    title={cell}
+                  >
+                    {cell || <span className="text-zinc-300 dark:text-zinc-600">—</span>}
+                  </TableCell>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {result.data.rows.map((row, rowIndex) => (
-                <tr
-                  key={rowIndex}
-                  className={`border-b border-zinc-100 dark:border-zinc-800 ${
-                    rowIndex % 2 === 0
-                      ? 'bg-white dark:bg-zinc-950'
-                      : 'bg-zinc-50/50 dark:bg-zinc-900/50'
-                  }`}
-                >
-                  <td className="px-3 py-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                    {rowIndex + 1}
-                  </td>
-                  {row.map((cell, cellIndex) => (
-                    <td
-                      key={cellIndex}
-                      className="max-w-[300px] truncate px-3 py-2 text-zinc-900 dark:text-zinc-100"
-                      title={cell}
-                    >
-                      {cell || <span className="text-zinc-300 dark:text-zinc-600">—</span>}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
     </div>
   );

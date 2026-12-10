@@ -2,7 +2,18 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { ToolLayout, JsonLd } from '@/components';
-import { Button, Textarea, CopyButton, StatCard } from '@/components/ui';
+import {
+  Button,
+  Textarea,
+  CopyButton,
+  StatCard,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@/components/ui';
 import { generateToolJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { analyzeText, formatStatsSummary } from '@/lib/tools';
 import {
@@ -83,45 +94,26 @@ function WordCounterUI() {
           <h3 className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
             Top Keywords
           </h3>
-          <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50">
-                  <th className="px-3 py-2 text-left font-medium text-zinc-600 dark:text-zinc-400">
-                    Word
-                  </th>
-                  <th className="px-3 py-2 text-right font-medium text-zinc-600 dark:text-zinc-400">
-                    Count
-                  </th>
-                  <th className="px-3 py-2 text-right font-medium text-zinc-600 dark:text-zinc-400">
-                    Density
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topKeywords.map((kw, i) => (
-                  <tr
-                    key={kw.word}
-                    className={
-                      i < topKeywords.length - 1
-                        ? 'border-b border-zinc-100 dark:border-zinc-800/50'
-                        : ''
-                    }
-                  >
-                    <td className="px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100">
-                      {kw.word}
-                    </td>
-                    <td className="px-3 py-2 text-right text-zinc-700 dark:text-zinc-300">
-                      {kw.count}
-                    </td>
-                    <td className="px-3 py-2 text-right text-zinc-500 dark:text-zinc-400">
-                      {kw.density}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table>
+            <TableHead>
+              <TableHeaderCell>Word</TableHeaderCell>
+              <TableHeaderCell align="right">Count</TableHeaderCell>
+              <TableHeaderCell align="right">Density</TableHeaderCell>
+            </TableHead>
+            <TableBody>
+              {topKeywords.map((kw) => (
+                <TableRow key={kw.word}>
+                  <TableCell mono tone="strong">
+                    {kw.word}
+                  </TableCell>
+                  <TableCell align="right">{kw.count}</TableCell>
+                  <TableCell align="right" tone="muted">
+                    {kw.density}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
     </div>
